@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>لعبة رياضيات الصف الرابع — الفصل الدراسي الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0b6e6e; --teal-dark:#084f57; --teal-deep:#0a5a74; --ink:#17323f; --muted:#5b7280;
+  --bg:#e9f2f4; --card:#ffffff; --yellow:#f5b301; --coral:#ff6b4a; --coral-dark:#e8502f;
+  --line:#d7e6ea; --good:#159947; --good-bg:#e5f6ec; --bad:#d93a2b; --bad-bg:#fdecea;
+  --shadow:0 10px 30px rgba(10,70,80,.10); --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.7}
+button,input{font-family:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+bdi{unicode-bidi:isolate}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:0 0 36px 36px;
+  background:linear-gradient(120deg,#0a7a72 0%,#0b6e6e 38%,#0d5a7c 100%)}
+.hero .blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.hero .sym{position:absolute;color:rgba(255,255,255,.16);font-weight:800;pointer-events:none;user-select:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:44px;align-items:center;padding:52px 0 60px}
+.badge{display:inline-block;background:var(--yellow);color:#4a3200;font-weight:800;font-size:.92rem;
+  padding:6px 18px;border-radius:999px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:900;line-height:1.25;margin:18px 0 14px}
+.hero .lead{font-size:1.08rem;color:#dff2f2;margin:0 0 26px;max-width:34em}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);border-radius:14px;
+  padding:10px 20px;text-align:center;min-width:104px}
+.stat b{display:block;font-size:1.45rem;font-weight:900;line-height:1.2}
+.stat span{font-size:.85rem;color:#cfe9ea}
+.level-pills{display:flex;flex-wrap:wrap;gap:10px}
+.lpill{font-weight:800;font-size:.9rem;padding:5px 16px;border-radius:999px}
+.lpill.l1{background:#dff3e4;color:#146c3a}.lpill.l2{background:#fdf0d2;color:#8a5d00}.lpill.l3{background:#fde3dc;color:#b23a1e}
+
+.start-card{background:#fff;color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 24px 50px rgba(4,45,55,.28)}
+.start-card h2{margin:0 0 8px;font-size:1.45rem;font-weight:900}
+.start-card p{margin:0 0 18px;color:var(--muted)}
+.start-card label{font-weight:800;display:block;margin-bottom:8px}
+.start-card input{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:14px;font-size:1.05rem;background:#f4f9fa;color:var(--ink)}
+.start-card input:focus{border-color:var(--teal);outline:none;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;
+  font-weight:800;font-size:1.05rem;padding:13px 22px;transition:transform .12s,filter .12s;text-decoration:none}
+.btn:hover{filter:brightness(1.05)} .btn:active{transform:scale(.98)}
+.btn-coral{background:var(--coral);color:#fff;width:100%;margin-top:16px;font-size:1.15rem}
+.btn-outline{background:#fff;color:var(--teal-dark);border:2px solid var(--teal);width:100%;margin-top:12px}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-yellow{background:var(--yellow);color:#4a3200}
+.btn-ghost{background:#eef6f7;color:var(--teal-dark);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ---------- Sections ---------- */
+section.block{padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-size:1.9rem;font-weight:900;margin:0}
+.sec-head p{margin:0;color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mode-card{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.mode-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px}
+.mode-ico svg{width:30px;height:30px}
+.mode-card h3{margin:0 0 8px;font-size:1.35rem;font-weight:900}
+.mode-card p{margin:0 0 16px;color:var(--muted);flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{background:#eef6f7;border:1px solid var(--line);color:var(--teal-dark);font-weight:700;font-size:.85rem;
+  padding:3px 13px;border-radius:999px}
+.mode-card .btn{width:100%}
+
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ch-card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ch-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.ch-num{flex:0 0 auto;width:50px;height:50px;border-radius:14px;color:#fff;font-size:1.5rem;font-weight:900;
+  display:grid;place-items:center}
+.ch-card h3{margin:2px 0 2px;font-size:1.22rem;font-weight:900;line-height:1.4}
+.ch-card .ch-sub{color:var(--muted);font-size:.92rem}
+.ch-card .chips{margin-bottom:16px}
+.rules-btn{width:100%;background:#f2f8f9;border:1.5px dashed #b9d6dc;color:var(--teal-dark);border-radius:12px;
+  font-weight:800;padding:11px 14px;display:flex;justify-content:space-between;align-items:center}
+.rules{display:none;background:#f7fbfb;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:10px}
+.rules.open{display:block}
+.rules ul{margin:0;padding-inline-start:20px}
+.rules li{margin:5px 0}
+.ch-card .btn{width:100%;margin-top:16px;color:#fff}
+.ch-spacer{flex:1}
+
+.how{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 32px}
+.how ol{margin:0;padding-inline-start:22px}
+.how li{margin:10px 0}
+footer{padding:36px 0 48px;color:var(--muted);text-align:center;font-size:.95rem;max-width:760px;margin:0 auto}
+
+/* ---------- Game ---------- */
+.game-top{padding-top:26px}
+.game-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.game-bar h2{margin:0;font-size:1.5rem;font-weight:900;flex:1;min-width:180px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:6px 16px;font-weight:800;font-size:.95rem}
+.pill.timer{font-variant-numeric:tabular-nums;direction:ltr}
+.pill.timer.low{background:var(--bad-bg);border-color:#f3b8b0;color:var(--bad)}
+.pill button{background:none;border:none;font:inherit;font-weight:800;color:inherit;padding:0;min-height:32px}
+.progress{height:14px;background:#d9e9ec;border-radius:999px;overflow:hidden;margin-bottom:22px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--yellow),var(--coral));border-radius:999px;transition:width .35s}
+.q-card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:30px;margin-bottom:20px}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.q-count{font-weight:800;color:var(--muted)}
+.ltag{font-weight:800;font-size:.85rem;padding:3px 14px;border-radius:999px}
+.ltag.l1{background:#dff3e4;color:#146c3a}.ltag.l2{background:#fdf0d2;color:#8a5d00}.ltag.l3{background:#fde3dc;color:#b23a1e}
+.chtag{background:#eef6f7;border:1px solid var(--line);color:var(--teal-dark);font-weight:700;font-size:.85rem;padding:3px 14px;border-radius:999px}
+.flag-btn{margin-inline-start:auto;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:800;color:var(--muted)}
+.flag-btn.on{background:#fdf0d2;border-color:var(--yellow);color:#8a5d00}
+.q-text{font-size:clamp(1.2rem,2.6vw,1.5rem);font-weight:700;line-height:1.9;margin:0 0 22px;white-space:pre-line}
+.visual{background:#f7fbfb;border:1px solid var(--line);border-radius:16px;padding:18px 14px 10px;margin:0 0 22px}
+.bars{display:flex;align-items:flex-end;gap:8px;justify-content:space-around}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0}
+.bar-val{font-weight:900;color:var(--teal-dark)}
+.bar{width:min(64px,80%);border-radius:8px 8px 0 0;background:linear-gradient(180deg,#159a8c,var(--teal))}
+.bar-lab{font-weight:700;font-size:.92rem;text-align:center;border-top:2px solid #b9d6dc;width:100%;padding-top:6px}
+.dots{display:flex;align-items:flex-end;gap:8px;justify-content:space-around}
+.dot-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.dot-stack{display:flex;flex-direction:column-reverse;gap:4px;align-items:center;min-height:20px}
+.dot-stack i{width:17px;height:17px;border-radius:50%;background:var(--coral);display:block}
+.line-svg{width:100%;height:auto;display:block}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{display:flex;align-items:center;gap:12px;text-align:right;background:#fbfdfd;border:2px solid var(--line);
+  border-radius:16px;padding:15px 18px;font-size:1.12rem;font-weight:700;color:var(--ink);transition:border-color .12s,background .12s}
+.opt .letter{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#eef6f7;border:1.5px solid var(--line);
+  display:grid;place-items:center;font-weight:900;color:var(--teal-dark)}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--teal);background:#e8f4f4}
+.opt.sel .letter{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .letter{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .letter{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{border-radius:16px;padding:16px 20px;margin-top:20px;font-size:1.05rem;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--good-bg);border:1.5px solid #a9dfc0}
+.feedback.no{background:var(--bad-bg);border:1.5px solid #f3b8b0}
+.feedback b{display:block;font-size:1.15rem;margin-bottom:4px}
+.game-nav{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.game-nav .btn{flex:1;min-width:130px}
+.palette{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 24px;margin-bottom:44px}
+.palette h3{margin:0 0 14px;font-size:1.05rem;font-weight:900}
+.palette .grid{display:flex;flex-wrap:wrap;gap:9px}
+.pal{width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:#fbfdfd;font-weight:900;font-size:1rem;color:var(--muted);position:relative}
+.pal.cur{border-color:var(--ink);color:var(--ink)}
+.pal.answered{background:var(--teal);border-color:var(--teal);color:#fff}
+.pal.right{background:var(--good);border-color:var(--good);color:#fff}
+.pal.wrongp{background:var(--bad);border-color:var(--bad);color:#fff}
+.pal .flagdot{position:absolute;top:-7px;inset-inline-end:-5px;width:15px;height:15px;border-radius:50%;
+  background:var(--yellow);border:2px solid #fff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:.88rem;font-weight:700}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:5px}
+
+/* ---------- Result ---------- */
+.result-hero{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:34px;margin:26px 0 22px;
+  display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.score-ring{flex:0 0 auto;width:168px;height:168px;border-radius:50%;display:grid;place-items:center;margin:0 auto}
+.score-ring .inner{width:132px;height:132px;border-radius:50%;background:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center}
+.score-ring .pct{font-size:2.3rem;font-weight:900;line-height:1.1}
+.score-ring .of{color:var(--muted);font-weight:700;font-size:.9rem}
+.result-txt{flex:1;min-width:260px}
+.result-txt h2{margin:0 0 6px;font-size:2rem;font-weight:900}
+.stars{font-size:1.7rem;letter-spacing:4px;color:var(--yellow);line-height:1.2}
+.stars .off{color:#d9e2e6}
+.result-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.rstat{background:#f2f8f9;border:1px solid var(--line);border-radius:14px;padding:9px 18px;text-align:center}
+.rstat b{display:block;font-size:1.25rem;font-weight:900}
+.rstat span{font-size:.82rem;color:var(--muted);font-weight:700}
+.break-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+.break-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.break-card h3{margin:0 0 16px;font-weight:900;font-size:1.15rem}
+.brow{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin:10px 0;font-weight:700;font-size:.95rem}
+.btrack{height:13px;background:#e3eef0;border-radius:999px;overflow:hidden}
+.bfill{height:100%;border-radius:999px}
+.brow .bnum{text-align:left;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+.cert{background:linear-gradient(160deg,#fffdf4,#fff8e1);border:3px solid var(--yellow);border-radius:24px;
+  padding:14px;margin-bottom:22px;box-shadow:var(--shadow)}
+.cert-inner{border:1.5px dashed #d9a400;border-radius:16px;padding:34px 28px;text-align:center;position:relative;overflow:hidden}
+.cert .seal{width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#ffd54d,var(--yellow) 60%,#c98f00);box-shadow:0 8px 18px rgba(201,143,0,.4)}
+.cert .seal svg{width:40px;height:40px}
+.cert h3{margin:0;font-size:1.9rem;font-weight:900;color:#7a5600}
+.cert .cert-sub{color:#8a6d2f;font-weight:700;margin:4px 0 14px}
+.cert .cert-name{font-size:2rem;font-weight:900;color:var(--teal-dark);margin:6px 0}
+.cert p{margin:6px auto;max-width:34em;color:#5c4a1e}
+.cert .cert-meta{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:18px;font-weight:800;color:#7a5600}
+.cert .sample-tag{position:absolute;top:14px;inset-inline-start:14px;background:#fdf0d2;color:#8a5d00;
+  font-weight:800;font-size:.8rem;padding:3px 12px;border-radius:999px}
+
+.review-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:30px 0 16px}
+.review-head h3{margin:0;font-size:1.4rem;font-weight:900;flex:1}
+.filter-btn{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 20px;font-weight:800;color:var(--muted)}
+.filter-btn.on{border-color:var(--teal);color:var(--teal-dark);background:#e8f4f4}
+.rev-item{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:22px 24px;margin-bottom:14px}
+.rev-item .q-text{font-size:1.15rem;margin-bottom:10px}
+.rev-ans{font-weight:700;margin:4px 0}
+.rev-ans .ok-t{color:var(--good)} .rev-ans .no-t{color:var(--bad)}
+.rev-expl{color:var(--muted);margin:8px 0 0;background:#f7fbfb;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 48px}
+.result-actions .btn{flex:1;min-width:160px}
+
+/* ---------- Modal / confetti ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(8,45,55,.55);display:none;place-items:center;z-index:50;padding:18px}
+.modal-bg.open{display:grid}
+.modal{background:#fff;border-radius:22px;padding:28px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+.modal h3{margin:0 0 10px;font-size:1.4rem;font-weight:900}
+.modal p{color:var(--muted);margin:0 0 18px}
+.modal .row{display:flex;gap:12px;flex-wrap:wrap}
+.modal .row .btn{flex:1}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:60;pointer-events:none;border-radius:3px;
+  animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}html{scroll-behavior:auto}}
+
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:30px;padding:40px 0 46px}
+  .modes,.chapters{grid-template-columns:1fr 1fr}
+  .break-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .modes,.chapters,.options{grid-template-columns:1fr}
+  .q-card{padding:22px 18px}
+  .result-hero{padding:26px 20px;text-align:center}
+  .result-stats{justify-content:center}
+  .brow{grid-template-columns:96px 1fr 46px}
+  .stat{min-width:calc(50% - 6px);flex:1}
+  .game-nav .btn{min-width:calc(50% - 6px)}
+}
+#certModal .cert-inner{padding:22px 18px}
+#certModal .cert h3{font-size:1.55rem}
+#certModal .cert .cert-name{font-size:1.7rem}
+@media print{
+  .game-nav,.palette,.result-actions,.review-head .filter-btn{display:none!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<div id="homeView">
+  <header class="hero">
+    <div class="blob" style="width:340px;height:340px;top:-150px;inset-inline-start:-90px"></div>
+    <div class="blob" style="width:260px;height:260px;bottom:-140px;inset-inline-end:12%"></div>
+    <span class="sym" style="top:44px;inset-inline-end:5%;font-size:2rem">+</span>
+    <span class="sym" style="top:46%;inset-inline-start:3%;font-size:1.7rem">×</span>
+    <span class="sym" style="bottom:38px;inset-inline-start:6%;font-size:1.8rem">=</span>
+    <span class="sym" style="top:30%;inset-inline-end:44%;font-size:1.4rem">÷</span>
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">رياضيات الصف الرابع الابتدائي • الفصل الدراسي الأول</span>
+        <h1>جاهز تتحدّى الاختبار؟</h1>
+        <p class="lead">جمعنا لك أسئلة الفصول الستة في بنك واحد كبير، ورتّبناها متدرجة من السهل إلى الصعب حتى تبدأ بثقة وتصعد خطوة خطوة: أسئلة اختيار من متعدد بأربعة بدائل، ومسائل من الحياة اليومية، وجداول وتمثيلات بيانية، وتقدير — مع تعليل لكل إجابة، وشهادة باسم كل فصل عند إنهائه، وشهادة للاختبار النهائي.</p>
+        <div class="stats">
+          <div class="stat"><b>6</b><span>فصول كاملة</span></div>
+          <div class="stat"><b>120</b><span>سؤالًا في البنك</span></div>
+          <div class="stat"><b>30</b><span>سؤالًا في المحاكي</span></div>
+          <div class="stat"><b>40</b><span>دقيقة للمحاكي</span></div>
+        </div>
+        <div class="level-pills">
+          <span class="lpill l1">المستوى ١: سهل — البداية</span>
+          <span class="lpill l2">المستوى ٢: متوسط</span>
+          <span class="lpill l3">المستوى ٣: صعب — التحدّي</span>
+        </div>
+      </div>
+      <div class="start-card">
+        <h2>ابدأ المحاكي الآن</h2>
+        <p>30 سؤالًا موزّعة بالتساوي على الفصول الستة ومتدرجة في الصعوبة: تبدأ بالسهل ثم المتوسط ثم الصعب، بمؤقّت ولوحة تنقّل بين الأسئلة مثل الاختبار الحقيقي.</p>
+        <label for="nameInput">اسمك (يظهر في الشهادة)</label>
+        <input id="nameInput" type="text" placeholder="مثال: سارة محمد" autocomplete="name" maxlength="40">
+        <button class="btn btn-coral" id="heroStart">ابدأ المحاكي الآن</button>
+        <button class="btn btn-outline" id="certPreviewBtn">معاينة الشهادة</button>
+        <button class="btn btn-outline" id="goChapters">أو تدرّب على فصل أولًا</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="block" aria-label="طرق اللعب">
+      <div class="sec-head"><h2>اختر طريقة اللعب</h2><p>ثلاث طرق للاستعداد، من التدريب الهادئ إلى أجواء الاختبار الحقيقي.</p></div>
+      <div class="modes">
+        <article class="mode-card">
+          <div class="mode-ico" style="background:#fde3dc;color:#e8502f">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg>
+          </div>
+          <h3>المحاكي الكامل</h3>
+          <p>اختبار كامل متدرج الصعوبة: أول 10 أسئلة سهلة، ثم 10 متوسطة، ثم 10 صعبة، موزّعة بالتساوي على الفصول الستة. بمؤقّت ولوحة أسئلة وتعليم للمراجعة، ثم نتيجة مفصّلة حسب الفصل والمستوى، وشهادة الاختبار النهائي باسمك.</p>
+          <div class="chips"><span class="chip">30 سؤالًا</span><span class="chip">40 دقيقة</span><span class="chip">يبدأ بالسهل</span></div>
+          <button class="btn btn-teal" data-start="sim">ابدأ المحاكي</button>
+        </article>
+        <article class="mode-card">
+          <div class="mode-ico" style="background:#fdf0d2;color:#b57e00">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+          </div>
+          <h3>تحدّي السرعة</h3>
+          <p>10 أسئلة من المنهج كله في 8 دقائق، متدرجة أيضًا: 4 سهلة ثم 3 متوسطة ثم 3 صعبة. مثالي لمراجعة سريعة قبل الاختبار أو تحدٍّ بين الأصدقاء.</p>
+          <div class="chips"><span class="chip">10 أسئلة</span><span class="chip">8 دقائق</span><span class="chip">من السهل إلى الصعب</span></div>
+          <button class="btn btn-yellow" data-start="speed">ابدأ التحدّي</button>
+        </article>
+        <article class="mode-card">
+          <div class="mode-ico" style="background:#dff3e4;color:#146c3a">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          </div>
+          <h3>التدريب الفصلي</h3>
+          <p>20 سؤالًا لكل فصل مرتّبة من السهل إلى المتوسط إلى الصعب، مع تصحيح فوري وتعليل بعد كل سؤال، وقواعد مختصرة تفتحها قبل أن تبدأ، وشهادة باسم الفصل عند إنهائه.</p>
+          <div class="chips"><span class="chip">20 سؤالًا / فصل</span><span class="chip">تصحيح فوري</span><span class="chip">بدون مؤقّت</span></div>
+          <button class="btn btn-ghost" id="goChapters2">اختر فصلًا</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="chaptersSection" aria-label="فصول المنهج">
+      <div class="sec-head"><h2>فصول المنهج الستة</h2><p>افتح «أهم القواعد» للمراجعة السريعة، ثم تدرّب على أسئلة الفصل مرتّبة من السهل إلى الصعب.</p></div>
+      <div class="chapters" id="chaptersGrid"></div>
+    </section>
+
+    <section class="block" aria-label="كيف يعمل المحاكي">
+      <div class="sec-head"><h2>كيف يعمل المحاكي؟</h2></div>
+      <div class="how">
+        <ol>
+          <li><b>ابدأ بثقة:</b> الأسئلة مرتّبة متدرجة — أول 10 سهلة، ثم 10 متوسطة، وآخر 10 هي الأصعب، وتظهر شارة المستوى مع كل سؤال.</li>
+          <li><b>وزّع وقتك:</b> 30 سؤالًا في 40 دقيقة، أي دقيقة وثلث تقريبًا لكل سؤال. الأسئلة السهلة أسرع، فوفّر وقتك للصعبة في النهاية.</li>
+          <li><b>علّم على السؤال الصعب</b> بزر «علّم للمراجعة» وتجاوزه، ثم عد إليه من لوحة الأسئلة في الأسفل.</li>
+          <li><b>لا تترك سؤالًا فارغًا:</b> عند التسليم سيخبرك المحاكي بعدد الأسئلة غير المجابة قبل التأكيد.</li>
+          <li><b>راجع أخطاءك:</b> بعد النتيجة ستجد تحليلًا لكل فصل ومراجعة كاملة مع تعليل كل إجابة.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>بنك من 120 سؤالًا يغطي فصول رياضيات الصف الرابع الابتدائي — الفصل الدراسي الأول الستة، بأرقام وسياقات جديدة للتدريب، وكل سؤال مصنّف: سهل أو متوسط أو صعب، ومعه تعليل يشرح طريقة الحل.</footer>
+  </main>
+</div>
+
+<!-- ================= GAME ================= -->
+<div id="gameView" class="hidden">
+  <main class="wrap game-top">
+    <div class="game-bar">
+      <h2 id="gameTitle">المحاكي الكامل</h2>
+      <span class="pill" id="scorePill" hidden>النقاط: <b id="scoreVal">0</b></span>
+      <span class="pill" id="streakPill" hidden>سلسلة صحيحة: <b id="streakVal">0</b></span>
+      <span class="pill timer" id="timerPill" aria-label="الوقت المتبقي">40:00</span>
+      <span class="pill"><button id="soundBtn" aria-pressed="true">الصوت: يعمل</button></span>
+      <span class="pill"><button id="exitBtn">خروج</button></span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="تقدم الإجابة"><div id="progressFill" style="width:0%"></div></div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-count" id="qCount">السؤال 1 من 30</span>
+        <span class="ltag l1" id="qLevel">سهل</span>
+        <span class="chtag" id="qChapter">الفصل الأول</span>
+        <button class="flag-btn" id="flagBtn" aria-pressed="false">علّم للمراجعة</button>
+      </div>
+      <p class="q-text" id="qText"></p>
+      <div class="visual hidden" id="qVisual"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="feedback" id="qFeedback" role="status"></div>
+    </div>
+
+    <div class="game-nav">
+      <button class="btn btn-ghost" id="prevBtn">السابق</button>
+      <button class="btn btn-teal" id="nextBtn">التالي</button>
+      <button class="btn btn-coral" id="submitBtn" style="width:auto;margin-top:0">تسليم الاختبار</button>
+    </div>
+
+    <div class="palette">
+      <h3>لوحة الأسئلة — اضغط أي رقم للانتقال إليه</h3>
+      <div class="grid" id="paletteGrid"></div>
+      <div class="legend" id="paletteLegend"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= RESULT ================= -->
+<div id="resultView" class="hidden">
+  <main class="wrap">
+    <div class="result-hero">
+      <div class="score-ring" id="scoreRing"><div class="inner">
+        <span class="pct" id="resPct">0%</span><span class="of" id="resOf">0 من 30</span>
+      </div></div>
+      <div class="result-txt">
+        <h2 id="resTitle">أحسنت!</h2>
+        <div class="stars" id="resStars" aria-hidden="true"></div>
+        <p id="resMsg" style="color:var(--muted);margin:6px 0 0"></p>
+        <div class="result-stats">
+          <div class="rstat"><b id="resCorrect">0</b><span>إجابة صحيحة</span></div>
+          <div class="rstat"><b id="resWrong">0</b><span>إجابة خاطئة</span></div>
+          <div class="rstat"><b id="resTime">—</b><span>الوقت المستغرق</span></div>
+          <div class="rstat"><b id="resMode">—</b><span>طريقة اللعب</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="break-grid">
+      <div class="break-card"><h3>نتيجتك حسب الفصل</h3><div id="breakChapters"></div></div>
+      <div class="break-card"><h3>نتيجتك حسب المستوى</h3><div id="breakLevels"></div></div>
+    </div>
+
+    <div id="certSlot"></div>
+
+    <div class="result-actions">
+      <button class="btn btn-coral" id="downloadCert" style="width:auto;margin-top:0">تنزيل الشهادة صورة</button>
+      <button class="btn btn-yellow" id="retryBtn">العب مرة أخرى</button>
+      <button class="btn btn-ghost" id="homeBtn">العودة للرئيسية</button>
+    </div>
+
+    <div class="review-head">
+      <h3>مراجعة الإجابات مع التعليل</h3>
+      <button class="filter-btn on" data-filter="all">كل الأسئلة</button>
+      <button class="filter-btn" data-filter="wrong">أخطائي فقط</button>
+    </div>
+    <div id="reviewList" style="margin-bottom:48px"></div>
+  </main>
+</div>
+
+<!-- ================= MODALS ================= -->
+<div class="modal-bg" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <h3 id="submitTitle">تسليم الاختبار؟</h3>
+    <p id="submitMsg"></p>
+    <div class="row">
+      <button class="btn btn-coral" id="confirmSubmit" style="width:auto;margin-top:0">نعم، سلّم الآن</button>
+      <button class="btn btn-ghost" id="cancelSubmit">أكمل الحل</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="modal">
+    <h3 id="exitTitle">الخروج من اللعبة؟</h3>
+    <p>ستفقد إجاباتك الحالية في هذه الجولة ولن تُحسب نتيجة.</p>
+    <div class="row">
+      <button class="btn btn-coral" id="confirmExit" style="width:auto;margin-top:0">نعم، اخرج</button>
+      <button class="btn btn-ghost" id="cancelExit">أكمل اللعب</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="certModal" role="dialog" aria-modal="true" aria-label="معاينة الشهادة">
+  <div class="modal" style="max-width:680px">
+    <div id="certPreviewSlot"></div>
+    <div class="row"><button class="btn btn-teal" id="closeCert">إغلاق</button></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ===================== البيانات ===================== */
+const CHAPTERS = [
+ {n:"الفصل الأول", title:"القيمة المنزلية", color:"#0b6e6e",
+  topics:["ضمن مئات الألوف","ضمن الملايين","الصيغ القياسية واللفظية والتحليلية","المقارنة بين الأعداد","ترتيب الأعداد","تقريب الأعداد"],
+  rules:["القيمة المنزلية للرقم تتغير بتغير موقعه: الرقم 7 في 47,382 قيمته 7,000 لأنه في منزلة الآلاف.",
+         "للمقارنة بين عددين: قارن عدد المنازل أولًا، ثم الأرقام من اليسار (أكبر منزلة) إلى اليمين.",
+         "للتقريب: انظر إلى الرقم الذي يمين منزلة التقريب؛ إن كان 5 فأكثر قرّب للأعلى، وإن كان أقل من 5 أبقِ الرقم كما هو، ثم ضع أصفارًا مكان الأرقام التي على اليمين.",
+         "الصيغة التحليلية تكتب العدد مجموعًا لقيم أرقامه المنزلية، مثل: 53,216 = 50,000 + 3,000 + 200 + 10 + 6.",
+         "كل دورة في العدد (الواحدات، الألوف، الملايين) تتكون من ثلاث منازل: آحاد وعشرات ومئات."]},
+ {n:"الفصل الثاني", title:"الجمع والطرح", color:"#6d4bd8",
+  topics:["خصائص الجمع وقواعد الطرح","تقدير المجموع والفرق","الجمع","الطرح","الطرح مع وجود الأصفار"],
+  rules:["خاصية الإبدال: تغيير ترتيب العددين لا يغير المجموع (25 + 47 = 47 + 25).",
+         "خاصية التجميع: تغيير تجميع الأعداد لا يغير المجموع، والعنصر المحايد في الجمع هو الصفر.",
+         "عند التقدير قرّب كل عدد إلى أكبر منزلة فيه أو استعمل أعدادًا متناغمة قريبة وسهلة الحساب.",
+         "رتّب الأعداد عموديًا بحيث تتحاذى المنازل المتشابهة، وأعد التجميع عند الحاجة.",
+         "في الطرح مع وجود الأصفار استلف من أقرب منزلة غير صفرية على اليسار."]},
+ {n:"الفصل الثالث", title:"تنظيم البيانات وعرضها وتفسيرها", color:"#e84e7e",
+  topics:["جمع البيانات وتنظيمها","التمثيل بالنقاط","التمثيل بالأعمدة","التمثيل بالخطوط","تفسير البيانات"],
+  rules:["ابدأ بجمع البيانات ثم نظّمها في جدول تكراري قبل تمثيلها.",
+         "التمثيل بالأعمدة مناسب للمقارنة بين فئات مختلفة، وارتفاع العمود يدل على العدد.",
+         "التمثيل بالخطوط يُظهر كيف تتغير البيانات مع الزمن (مثل درجات الحرارة أيام الأسبوع).",
+         "في التمثيل بالنقاط كل نقطة (×) تمثل قيمة واحدة، وأطول عمود نقاط هو القيمة الأكثر تكرارًا.",
+         "انتبه لمقياس التمثيل: فقد يمثل كل مربع أو كل علامة أكثر من واحد."]},
+ {n:"الفصل الرابع", title:"الأنماط والجبر", color:"#e07b00",
+  topics:["العبارات والجمل العددية","تمثيل الجمل العددية وكتابتها","اكتشاف قاعدة من جدول","جداول الدوال: جمع وطرح","جداول الدوال: ضرب وقسمة"],
+  rules:["لاكتشاف قاعدة النمط قارن بين كل حد والذي يليه: هل نضيف العدد نفسه أم نضرب في العدد نفسه؟",
+         "العبارة العددية تجمع أعدادًا وعمليات دون علامة يساوي، والجملة العددية فيها علامة يساوي.",
+         "في جدول الدالة طبّق القاعدة نفسها على كل مدخل لتحصل على المخرج.",
+         "لإيجاد مدخل مجهول اعكس العملية: إذا كانت القاعدة ×3 + 2 فاطرح 2 ثم اقسم على 3.",
+         "ترجم كلمات المسألة إلى عمليات: «مجموع» تعني جمعًا، و«في كل» غالبًا تعني ضربًا."]},
+ {n:"الفصل الخامس", title:"الضرب في عدد من رقم واحد", color:"#159947",
+  topics:["الضرب في مضاعفات 10 و100 و1,000","تقدير نواتج الضرب","ضرب عدد من رقمين","ضرب عدد من ثلاثة أرقام","ضرب عدد من أربعة أرقام"],
+  rules:["عند الضرب في 10 أو 100 أو 1,000 أضف عدد الأصفار نفسه إلى يمين العدد.",
+         "لتقدير ناتج الضرب قرّب العدد الكبير إلى أكبر منزلة فيه ثم اضرب.",
+         "اضرب من اليمين إلى اليسار منزلةً منزلة، وأعد التجميع كلما زاد الناتج عن 9.",
+         "تحقق من معقولية الناتج بمقارنته بالتقدير قبل أن تنتهي.",
+         "إذا كان 38 × 7 = 266 فإن 380 × 7 = 2,660 لأننا ضربنا في 10 إضافية."]},
+ {n:"الفصل السادس", title:"الضرب في عدد من رقمين", color:"#2470c9",
+  topics:["الضرب في مضاعفات العشرة","تقدير نواتج الضرب","ضرب عدد من رقمين في عدد من رقمين","ضرب عدد من ثلاثة أرقام في عدد من رقمين"],
+  rules:["عند ضرب مضاعفات العشرة اضرب الأرقام غير الصفرية ثم أضف مجموع الأصفار: 30 × 40 = 1,200.",
+         "في الضرب العمودي اضرب أولًا في رقم الآحاد، ثم في رقم العشرات مع وضع صفر في منزلة الآحاد، ثم اجمع الناتجين الجزئيين.",
+         "لتقدير الناتج قرّب العددين إلى أقرب عشرة ثم اضرب: 29 × 41 ≈ 30 × 40 = 1,200.",
+         "مساحة المستطيل = الطول × العرض، وتُقاس بالوحدات المربعة.",
+         "إذا تضاعف العددان معًا تضاعف الناتج أربع مرات: 24 × 15 = 360 إذن 48 × 30 = 1,440."]}
+];
+const LEVELS = ["", "سهل", "متوسط", "صعب"];
+</script>
+<script>
+/* بنك الأسئلة: [المستوى, السؤال, البدائل, رقم الإجابة الصحيحة, التعليل, تمثيل بصري اختياري] */
+const BANK = [
+/* ===== الفصل الأول: القيمة المنزلية ===== */
+[
+[1,"ما قيمة الرقم 7 في العدد <bdi>47,382</bdi>؟",["700","7,000","70","70,000"],1,"الرقم 7 يقع في منزلة الآلاف، فقيمته المنزلية 7,000."],
+[1,"ما الصيغة القياسية للعدد: ثلاثمئة وخمسة وعشرون ألفًا وأربعة؟",["325,400","32,504","325,004","325,040"],2,"325 ألفًا تعني 325,000، نضيف إليها 4 فيصبح العدد 325,004."],
+[1,"أيُّ الأعداد الآتية هو الأكبر؟",["68,905","68,950","68,509","68,059"],1,"الأعداد كلها من خمس منازل وتبدأ بـ 68 ألفًا، وأكبر رقم في منزلة المئات هو 9 في العدد 68,950."],
+[1,"ما تقريب العدد <bdi>4,738</bdi> إلى أقرب مئة؟",["4,800","4,730","4,700","4,000"],2,"رقم العشرات 3 وهو أقل من 5، فيبقى رقم المئات 7 كما هو ونضع صفرين: 4,700."],
+[1,"في أيِّ منزلة يقع الرقم 9 في العدد <bdi>9,204,517</bdi>؟",["مئات الألوف","عشرات الألوف","الملايين","المئات"],2,"العدد مكوّن من سبع منازل، والرقم 9 في أقصى اليسار أي في منزلة الملايين."],
+[1,"ما الصيغة التحليلية للعدد <bdi>53,216</bdi>؟",["<bdi>50,000 + 3,000 + 200 + 10 + 6</bdi>","<bdi>5,000 + 3,000 + 200 + 10 + 6</bdi>","<bdi>50,000 + 300 + 200 + 10 + 6</bdi>","<bdi>50,000 + 3,000 + 20 + 10 + 6</bdi>"],0,"نكتب قيمة كل رقم حسب منزلته: 5 في عشرات الألوف = 50,000، و3 في الآلاف = 3,000، و2 في المئات = 200، و1 في العشرات = 10، و6 في الآحاد."],
+[1,"ما العدد الذي يزيد بمقدار <bdi>1,000</bdi> عن العدد <bdi>246,500</bdi>؟",["246,600","247,500","256,500","246,510"],1,"نضيف 1,000 إلى منزلة الآلاف فيتغير رقمها من 6 إلى 7: 247,500."],
+[2,"ما ترتيب الأعداد الآتية من الأصغر إلى الأكبر؟",["<bdi>402,150 ، 420,015 ، 402,510 ، 420,105</bdi>","<bdi>402,510 ، 402,150 ، 420,105 ، 420,015</bdi>","<bdi>402,150 ، 402,510 ، 420,015 ، 420,105</bdi>","<bdi>420,105 ، 420,015 ، 402,510 ، 402,150</bdi>"],2,"نقارن من أكبر منزلة: 402,150 أصغرها، ثم 402,510، ثم 420,015، وأكبرها 420,105."],
+[2,"ما تقريب العدد <bdi>7,849,362</bdi> إلى أقرب مئة ألف؟",["7,900,000","7,800,000","7,850,000","8,000,000"],1,"رقم عشرات الألوف 4 وهو أقل من 5، فيبقى رقم مئات الألوف 8 كما هو: 7,800,000."],
+[2,"ما أكبر عدد يمكن تكوينه من الأرقام 3 ، 8 ، 0 ، 5 ، 9 دون تكرار؟",["98,503","89,530","98,350","98,530"],3,"للحصول على أكبر عدد نرتّب الأرقام تنازليًا من اليسار: 9 ثم 8 ثم 5 ثم 3 ثم 0، فيكون 98,530."],
+[2,"ما العدد المكوّن من 4 ملايين و37 ألفًا و58؟",["4,370,058","4,037,058","4,037,580","4,370,580"],1,"4 ملايين = 4,000,000، و37 ألفًا = 37,000، و58؛ مجموعها 4,037,058."],
+[2,"أيُّ عدد يقع بين العددين <bdi>315,000</bdi> و<bdi>316,000</bdi>؟",["316,001","314,999","315,480","316,480"],2,"العدد 315,480 أكبر من 315,000 وأصغر من 316,000."],
+[2,"ما تقريب العدد <bdi>95,500</bdi> إلى أقرب ألف؟",["95,000","96,000","95,600","100,000"],1,"رقم المئات 5، فنقرّب رقم الآلاف للأعلى من 5 إلى 6: 96,000."],
+[2,"ما الصيغة اللفظية للعدد <bdi>1,204,030</bdi>؟",["مليون ومئتان وأربعة آلاف وثلاثون","مليون وأربعة وعشرون ألفًا وثلاثون","مليون ومئتان وأربعة آلاف وثلاثمئة","مليونان وأربعة آلاف وثلاثون"],0,"نقرأ كل دورة: مليون، ثم 204 آلاف، ثم 30؛ أي مليون ومئتان وأربعة آلاف وثلاثون."],
+[3,"عددٌ تقريبه إلى أقرب ألف هو <bdi>48,000</bdi> وتقريبه إلى أقرب مئة هو <bdi>47,900</bdi>. ما هذا العدد؟",["47,840","47,860","47,960","48,060"],1,"العدد 47,860: رقم المئات 8 فيقرَّب لأقرب ألف إلى 48,000، ورقم العشرات 6 فيقرَّب لأقرب مئة إلى 47,900."],
+[3,"ما أصغر عدد مكوّن من ستة أرقام باستخدام الأرقام 2 ، 0 ، 7 ، 4 ، 9 ، 1 دون تكرار؟",["012,479","102,479","120,479","102,749"],1,"لا يمكن أن يبدأ العدد بصفر، فنضع أصغر رقم غير صفري (1) أولًا ثم الصفر ثم بقية الأرقام تصاعديًا: 102,479."],
+[3,"إذا كان تقريب عددٍ ما إلى أقرب عشرة آلاف هو <bdi>360,000</bdi>، فأيُّ الأعداد الآتية يمكن أن يكون هذا العدد؟",["354,999","355,499","365,000","349,999"],1,"العدد 355,499 أقرب إلى 360,000 منه إلى 350,000، لأن رقم الآلاف 5 فيقرَّب للأعلى."],
+[3,"ما ترتيب الأعداد الآتية من الأكبر إلى الأصغر؟",["<bdi>3,450,090 ، 3,405,900 ، 3,045,900 ، 3,045,090</bdi>","<bdi>3,405,900 ، 3,450,090 ، 3,045,090 ، 3,045,900</bdi>","<bdi>3,450,090 ، 3,045,900 ، 3,405,900 ، 3,045,090</bdi>","<bdi>3,045,090 ، 3,045,900 ، 3,405,900 ، 3,450,090</bdi>"],0,"نقارن مئات الألوف أولًا: 4 أكبر من 0، وبين العددين اللذين يبدآن بـ 3,4 الأكبر هو 3,450,090، ثم 3,405,900، ثم 3,045,900، ثم 3,045,090."],
+[3,"أضفنا <bdi>10,000</bdi> إلى عددٍ ما فأصبح <bdi>905,730</bdi>. ما العدد الأصلي؟",["915,730","895,730","905,730","894,730"],1,"نعكس العملية بالطرح: 905,730 − 10,000 = 895,730."],
+[3,"ما مجموع قيمتَي الرقم 8 في العدد <bdi>8,608,540</bdi>؟",["8,800,000","8,080,000","8,008,000","16"],2,"الرقم 8 الأول في الملايين وقيمته 8,000,000، والثاني في الآلاف وقيمته 8,000، ومجموعهما 8,008,000."]
+],
+/* ===== الفصل الثاني: الجمع والطرح ===== */
+[
+[1,"ما ناتج <bdi>4,356 + 2,421</bdi>؟",["6,677","6,777","6,867","7,777"],1,"نجمع المنازل المتشابهة: 4,356 + 2,421 = 6,777."],
+[1,"ما ناتج <bdi>9,875 − 3,642</bdi>؟",["6,233","6,333","5,233","6,243"],0,"نطرح منزلةً منزلة: 9,875 − 3,642 = 6,233."],
+[1,"ما الخاصية المستعملة في: <bdi>25 + 47 = 47 + 25</bdi>؟",["خاصية التجميع","خاصية العنصر المحايد","خاصية الإبدال","خاصية التوزيع"],2,"تغيّر ترتيب العددين وبقي المجموع نفسه، وهذه خاصية الإبدال في الجمع."],
+[1,"ما تقدير ناتج <bdi>398 + 512</bdi> بالتقريب إلى أقرب مئة؟",["800","900","910","1,000"],1,"نقرّب: 398 ≈ 400 و512 ≈ 500، والمجموع التقديري 900."],
+[1,"ما العدد الذي يجعل الجملة صحيحة: <bdi>63 + □ = 63</bdi>؟",["63","1","0","126"],2,"إضافة الصفر لا تغيّر العدد، فالصفر هو العنصر المحايد في الجمع."],
+[1,"ما ناتج <bdi>7,000 − 2,350</bdi>؟",["4,750","5,650","4,650","4,550"],2,"7,000 − 2,350 = 4,650، ويمكن التحقق بالجمع: 4,650 + 2,350 = 7,000."],
+[1,"في مكتبة المدرسة <bdi>1,245</bdi> كتابًا، أُضيف إليها <bdi>360</bdi> كتابًا جديدًا. كم كتابًا أصبح في المكتبة؟",["1,505","1,605","1,705","885"],1,"نجمع: 1,245 + 360 = 1,605 كتب."],
+[2,"ما ناتج <bdi>28,476 + 35,928</bdi>؟",["63,404","64,304","64,404","65,404"],2,"نجمع مع إعادة التجميع: 28,476 + 35,928 = 64,404."],
+[2,"ما ناتج <bdi>71,204 − 38,657</bdi>؟",["32,547","33,547","32,457","42,547"],0,"نطرح مع الاستلاف عند الحاجة: 71,204 − 38,657 = 32,547."],
+[2,"ما تقدير الفرق <bdi>8,912 − 4,287</bdi> بالتقريب إلى أقرب ألف؟",["4,000","5,000","6,000","13,000"],1,"نقرّب: 8,912 ≈ 9,000 و4,287 ≈ 4,000، والفرق التقديري 5,000."],
+[2,"ما الخاصية المستعملة في: <bdi>(36 + 58) + 42 = 36 + (58 + 42)</bdi>؟",["خاصية الإبدال","خاصية العنصر المحايد","خاصية التجميع","قاعدة الطرح"],2,"تغيّرت طريقة تجميع الأعداد وبقي المجموع نفسه، وهذه خاصية التجميع."],
+[2,"مع سارة <bdi>15,750</bdi> ريالًا، اشترت حاسوبًا بمبلغ <bdi>9,485</bdi> ريالًا. كم ريالًا بقي معها؟",["6,275","6,265","5,265","25,235"],1,"نطرح ثمن الحاسوب: 15,750 − 9,485 = 6,265 ريالًا."],
+[2,"ما العدد المفقود في: <bdi>□ + 4,638 = 9,215</bdi>؟",["4,577","4,677","13,853","5,577"],0,"نعكس العملية: 9,215 − 4,638 = 4,577."],
+[2,"ما ناتج <bdi>60,000 − 27,483</bdi>؟",["33,517","32,617","32,517","42,517"],2,"نستلف من منزلة عشرات الألوف عبر الأصفار: 60,000 − 27,483 = 32,517."],
+[3,"ما مجموع الأعداد: <bdi>12,845 + 9,376 + 15,629</bdi>؟",["36,850","37,750","37,850","38,850"],2,"12,845 + 9,376 = 22,221، ثم 22,221 + 15,629 = 37,850."],
+[3,"زار معرضًا <bdi>84,205</bdi> شخص يوم الجمعة، وزاره يوم السبت عدد يقل عن ذلك بمقدار <bdi>17,948</bdi>. ما مجموع زوار اليومين؟",["66,257","150,462","151,462","102,153"],1,"زوار السبت: 84,205 − 17,948 = 66,257، والمجموع: 84,205 + 66,257 = 150,462."],
+[3,"أيُّ تقدير هو الأقرب لناتج <bdi>4,873 + 5,129</bdi> باستعمال الأعداد المتناغمة؟",["9,000","10,000","11,000","9,500"],1,"الأعداد المتناغمة القريبة: 5,000 + 5,000 = 10,000، وهو قريب جدًا من الناتج الفعلي 10,002."],
+[3,"ما ناتج <bdi>90,306 − 45,789</bdi>؟",["44,517","45,517","44,617","55,517"],0,"نطرح مع الاستلاف عبر الصفر: 90,306 − 45,789 = 44,517."],
+[3,"بدأ مصنع يومه بـ <bdi>52,400</bdi> علبة، باع منها <bdi>18,675</bdi> علبة، ثم أنتج <bdi>9,850</bdi> علبة جديدة. كم علبة لديه الآن؟",["33,725","43,575","62,250","24,875"],1,"52,400 − 18,675 = 33,725، ثم 33,725 + 9,850 = 43,575 علبة."],
+[3,"إذا كان مجموع عددين <bdi>73,540</bdi> وأحدهما <bdi>29,876</bdi>، فما العدد الآخر؟",["43,664","44,664","103,416","43,764"],0,"العدد الآخر = المجموع − العدد المعلوم: 73,540 − 29,876 = 43,664."]
+],
+/* ===== الفصل الثالث: تنظيم البيانات ===== */
+[
+[1,"التمثيل بالأعمدة يوضح الفاكهة المفضلة لدى طلاب الصف. ما الفاكهة الأكثر تفضيلًا؟",["الموز","التفاح","العنب","البرتقال"],1,"عمود التفاح هو الأطول (14 طالبًا)، فهو الأكثر تفضيلًا.",{t:"bar",labels:["تفاح","موز","برتقال","عنب"],values:[14,9,11,6]}],
+[1,"كم عدد الطلاب الذين يفضّلون الموز والعنب معًا؟",["13","15","17","20"],1,"محبو الموز 9 ومحبو العنب 6، والمجموع 9 + 6 = 15 طالبًا.",{t:"bar",labels:["تفاح","موز","برتقال","عنب"],values:[14,9,11,6]}],
+[1,"التمثيل بالنقاط يوضح عدد الإخوة لدى مجموعة من الطلاب. ما عدد الإخوة الأكثر تكرارًا؟",["4","6","5","7"],2,"أطول عمود نقاط فوق العدد 5 (خمس نقاط)، فهو الأكثر تكرارًا.",{t:"dot",labels:["4","5","6","7"],values:[2,5,3,1]}],
+[1,"قرأت نورة يوم الاثنين 20 صفحة، ويوم الثلاثاء 35 صفحة، ويوم الأربعاء 25 صفحة. في أيِّ يوم قرأت أكبر عدد من الصفحات؟",["الاثنين","الأربعاء","الثلاثاء","قرأت العدد نفسه"],2,"35 صفحة يوم الثلاثاء هي الأكبر بين الأعداد الثلاثة."],
+[1,"كم يزيد عدد محبي اللون الأزرق عن عدد محبي اللون الأخضر؟",["5","6","7","13"],1,"محبو الأزرق 13 ومحبو الأخضر 7، والفرق 13 − 7 = 6 طلاب.",{t:"bar",labels:["أحمر","أزرق","أخضر","أصفر"],values:[8,13,7,10]}],
+[1,"لمعرفة الرياضة المفضلة لدى طلاب الصف، ما أفضل طريقة لجمع البيانات؟",["سؤال طالب واحد فقط","سؤال جميع الطلاب وتسجيل إجاباتهم","تخمين الإجابة","سؤال طلاب صف آخر"],1,"للحصول على بيانات دقيقة نسأل جميع طلاب الصف ونسجّل إجاباتهم في جدول تكراري."],
+[1,"التمثيل بالخطوط يوضح درجات الحرارة خلال أربعة أيام. في أيِّ يوم كانت الحرارة أعلى؟",["السبت","الأحد","الاثنين","الثلاثاء"],3,"أعلى نقطة على الخط عند يوم الثلاثاء ودرجتها 34.",{t:"line",labels:["السبت","الأحد","الاثنين","الثلاثاء"],values:[30,32,29,34]}],
+[2,"كم مجموع الكتب المستعارة من المكتبة في جميع الأنواع؟",["44","54","64","48"],1,"نجمع: 18 + 12 + 9 + 15 = 54 كتابًا.",{t:"bar",labels:["قصص","علوم","تاريخ","رياضة"],values:[18,12,9,15]}],
+[2,"التمثيل بالنقاط يوضح عدد الإخوة لدى الطلاب. كم طالبًا لديه 3 إخوة فأكثر؟",["5","8","11","13"],1,"من لديهم 3 إخوة: 5 طلاب، ومن لديهم 4: 3 طلاب، والمجموع 8 طلاب.",{t:"dot",labels:["0","1","2","3","4"],values:[2,4,6,5,3]}],
+[2,"التمثيل بالخطوط يوضح طول نبتة بالسنتيمترات. كم سنتيمترًا زاد طولها من الأسبوع الثاني إلى الأسبوع الرابع؟",["5","7","9","12"],2,"طولها في الأسبوع الثاني 7 سم وفي الرابع 16 سم، والزيادة 16 − 7 = 9 سم.",{t:"line",labels:["الأسبوع 1","الأسبوع 2","الأسبوع 3","الأسبوع 4"],values:[4,7,11,16]}],
+[2,"ما الفرق بين عدد الطلاب الذين يأتون بالحافلة والذين يأتون مشيًا؟",["9","11","13","22"],2,"بالحافلة 22 طالبًا ومشيًا 9 طلاب، والفرق 22 − 9 = 13 طالبًا.",{t:"bar",labels:["سيارة","حافلة","مشي","دراجة"],values:[16,22,9,13]}],
+[2,"في جدول تكراري كل علامة (×) تمثل طالبين. إذا كان أمام إحدى الفئات 6 علامات، فكم عدد طلاب هذه الفئة؟",["6","8","12","3"],2,"كل علامة تمثل طالبين: 6 × 2 = 12 طالبًا."],
+[2,"أيُّ نوعي عصير لهما العدد نفسه من المحبين؟",["البرتقال والمانجو","البرتقال والتفاح","التفاح والفراولة","المانجو والفراولة"],1,"عمودا البرتقال والتفاح متساويان في الارتفاع (20 لكل منهما).",{t:"bar",labels:["برتقال","تفاح","مانجو","فراولة"],values:[20,20,14,17]}],
+[2,"اختار 38 طالبًا نشاطًا واحدًا: كرة قدم 12، رسم 10، سباحة 8، موسيقى ؟. كم طالبًا اختار الموسيقى؟",["6","8","10","12"],1,"مجموع المعلوم 12 + 10 + 8 = 30، والباقي 38 − 30 = 8 طلاب."],
+[3,"التمثيل بالأعمدة يوضح مبيعات متجر. ما ناتج: (مبيعات فبراير + مبيعات أبريل) − مبيعات يناير؟",["80","90","100","135"],1,"60 + 75 = 135، ثم 135 − 45 = 90.",{t:"bar",labels:["يناير","فبراير","مارس","أبريل"],values:[45,60,55,75]}],
+[3,"التمثيل بالخطوط يوضح عدد زوار المكتبة. بين أيِّ يومين كان الفرق في عدد الزوار أكبر ما يمكن؟",["الاثنين والأربعاء","الثلاثاء والجمعة","الأربعاء والخميس","الاثنين والجمعة"],1,"أعلى عدد يوم الجمعة (160) وأقل عدد يوم الثلاثاء (95)، والفرق بينهما 65 وهو الأكبر.",{t:"line",labels:["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],values:[120,95,140,110,160]}],
+[3,"التمثيل بالنقاط يوضح درجات الطلاب في اختبار. كم يزيد عدد الحاصلين على 9 درجات عن عدد الحاصلين على 7 و10 معًا؟",["1","3","5","8"],0,"الحاصلون على 9: 8 طلاب، والحاصلون على 7 و10: 3 + 4 = 7، والفرق 8 − 7 = 1.",{t:"dot",labels:["7","8","9","10"],values:[3,6,8,4]}],
+[3,"مجموع الطلاب في استطلاع عن الأنشطة 42 طالبًا، منهم 9 يفضّلون السباحة. إذا تضاعف عدد محبي السباحة وانضم طلاب جدد، فكم يصبح المجموع؟",["51","84","60","42"],0,"تضاعف محبي السباحة يعني إضافة 9 طلاب جدد: 42 + 9 = 51 طالبًا."],
+[3,"في تمثيل بالأعمدة يمثل كل مربع 5 طلاب. إذا كان طول أحد الأعمدة 7 مربعات، فكم عدد الطلاب الذين يمثلهم؟",["12","35","30","75"],1,"7 مربعات × 5 طلاب لكل مربع = 35 طالبًا."],
+[3,"أيُّ عبارة مما يأتي غير صحيحة بناءً على التمثيل؟",["القصص أكثر الأنواع استعارة","كتب التاريخ أقل الأنواع استعارة","كتب الرياضة أكثر من كتب العلوم","كتب العلوم أكثر من كتب القصص"],3,"كتب العلوم 12 وهي أقل من القصص 18، فعبارة «العلوم أكثر من القصص» غير صحيحة.",{t:"bar",labels:["قصص","علوم","تاريخ","رياضة"],values:[18,12,9,15]}]
+],
+
+/* ===== الفصل الرابع: الأنماط والجبر ===== */
+[
+[1,"ما العدد التالي في النمط: <bdi>5 ، 10 ، 15 ، 20 ، …</bdi>؟",["22","24","25","30"],2,"النمط يزيد بمقدار 5 في كل مرة، فالعدد التالي 20 + 5 = 25."],
+[1,"ما قاعدة النمط: <bdi>3 ، 7 ، 11 ، 15 ، …</bdi>؟",["إضافة 3","إضافة 4","الضرب في 2","إضافة 5"],1,"الفرق بين كل حد والذي يليه 4، فالقاعدة إضافة 4."],
+[1,"ما قيمة □ في الجملة العددية: <bdi>8 + □ = 15</bdi>؟",["6","7","8","23"],1,"15 − 8 = 7، إذن □ = 7."],
+[1,"في جدول دالة: المدخل 2 والمخرج 9، المدخل 3 والمخرج 10، المدخل 4 والمخرج 11. ما المخرج عندما يكون المدخل 5؟",["11","12","13","15"],1,"القاعدة إضافة 7 إلى المدخل، فالمخرج عند المدخل 5 هو 5 + 7 = 12."],
+[1,"أيُّ عبارة عددية تمثل: «أضف 6 إلى 14»؟",["<bdi>14 − 6</bdi>","<bdi>6 × 14</bdi>","<bdi>14 + 6</bdi>","<bdi>14 ÷ 6</bdi>"],2,"كلمة «أضف» تعني الجمع: 14 + 6."],
+[1,"ما العدد التالي في النمط: <bdi>40 ، 35 ، 30 ، 25 ، …</bdi>؟",["15","20","21","24"],1,"النمط ينقص بمقدار 5 في كل مرة، فالعدد التالي 25 − 5 = 20."],
+[1,"ما قيمة □ في الجملة العددية: <bdi>□ × 6 = 42</bdi>؟",["6","7","8","9"],1,"42 ÷ 6 = 7، إذن □ = 7."],
+[2,"ما العدد التالي في النمط: <bdi>2 ، 6 ، 18 ، 54 ، …</bdi>؟",["108","162","60","216"],1,"كل حد يساوي الحد السابق مضروبًا في 3، فالعدد التالي 54 × 3 = 162."],
+[2,"في جدول دالة: المدخل 3 والمخرج 12، المدخل 5 والمخرج 20، المدخل 7 والمخرج 28. ما المخرج عندما يكون المدخل 9؟",["32","36","40","45"],1,"القاعدة الضرب في 4، فالمخرج عند المدخل 9 هو 9 × 4 = 36."],
+[2,"اشترى خالد 4 علب، في كل علبة 9 أقلام. أيُّ جملة عددية تمثل عدد الأقلام كلها؟",["<bdi>4 + 9 = 13</bdi>","<bdi>9 − 4 = 5</bdi>","<bdi>4 × 9 = 36</bdi>","<bdi>36 ÷ 4 = 9</bdi>"],2,"عبارة «في كل علبة» تدل على مجموعات متساوية، فنضرب: 4 × 9 = 36 قلمًا."],
+[2,"ما قيمة □ في الجملة العددية: <bdi>9 × □ − 5 = 40</bdi>؟",["4","5","6","7"],1,"نعكس العمليات: 40 + 5 = 45، ثم 45 ÷ 9 = 5، إذن □ = 5."],
+[2,"نمط من المثلثات: الشكل الأول 3 مثلثات، الثاني 6، الثالث 9، الرابع 12. كم مثلثًا في الشكل السادس؟",["15","18","21","24"],1,"عدد المثلثات يساوي رقم الشكل مضروبًا في 3، فالشكل السادس فيه 6 × 3 = 18 مثلثًا."],
+[2,"في جدول دالة: المدخل 24 والمخرج 6، المدخل 32 والمخرج 8، المدخل 40 والمخرج 10. ما المخرج عندما يكون المدخل 48؟",["11","12","14","16"],1,"القاعدة القسمة على 4، فالمخرج عند المدخل 48 هو 48 ÷ 4 = 12."],
+[2,"قاعدة جدول دالة هي «اضرب في 5 ثم اطرح 2». ما المخرج إذا كان المدخل 6؟",["20","28","30","32"],1,"نطبّق القاعدة: 6 × 5 = 30، ثم 30 − 2 = 28."],
+[3,"ما العدد التالي في النمط: <bdi>1 ، 4 ، 9 ، 16 ، 25 ، …</bdi>؟",["30","32","36","49"],2,"هذه مربعات الأعداد: 1×1، 2×2، 3×3، 4×4، 5×5، فالتالي 6×6 = 36."],
+[3,"في جدول دالة: المدخل 1 والمخرج 5، المدخل 2 والمخرج 9، المدخل 3 والمخرج 13، المدخل 4 والمخرج 17. ما المخرج عندما يكون المدخل 10؟",["37","40","41","45"],2,"القاعدة: اضرب في 4 ثم أضف 1، فالمخرج عند المدخل 10 هو 10 × 4 + 1 = 41."],
+[3,"عددٌ إذا ضربناه في 7 ثم أضفنا إليه 3 كان الناتج 52. ما هذا العدد؟",["6","7","8","9"],1,"نعكس العمليات: 52 − 3 = 49، ثم 49 ÷ 7 = 7."],
+[3,"ما الحد الثامن في النمط: <bdi>100 ، 91 ، 82 ، 73 ، …</bdi>؟",["46","37","28","55"],1,"النمط ينقص 9 كل مرة: 100، 91، 82، 73، 64، 55، 46، 37؛ فالحد الثامن 37."],
+[3,"في جدول دالة: المدخل 4 والمخرج 14، المدخل 6 والمخرج 20، المدخل 8 والمخرج 26. ما المدخل إذا كان المخرج 38؟",["10","11","12","13"],2,"القاعدة: اضرب في 3 ثم أضف 2. لعكسها: 38 − 2 = 36، ثم 36 ÷ 3 = 12."],
+[3,"بدأت ليان بتوفير 40 ريالًا، وتضيف 15 ريالًا كل أسبوع. كم ريالًا سيكون معها بعد 6 أسابيع؟",["90","115","130","145"],2,"ما تضيفه في 6 أسابيع: 6 × 15 = 90 ريالًا، والمجموع 40 + 90 = 130 ريالًا."]
+],
+/* ===== الفصل الخامس: الضرب في عدد من رقم واحد ===== */
+[
+[1,"ما ناتج <bdi>40 × 6</bdi>؟",["240","24","2,400","460"],0,"4 × 6 = 24، ثم نضيف صفرًا لأننا ضربنا في 40: الناتج 240."],
+[1,"ما ناتج <bdi>300 × 7</bdi>؟",["210","2,100","21,000","370"],1,"3 × 7 = 21، ثم نضيف صفرين: 2,100."],
+[1,"ما ناتج <bdi>23 × 3</bdi>؟",["26","63","69","96"],2,"20 × 3 = 60 و3 × 3 = 9، والمجموع 69."],
+[1,"ما تقدير ناتج <bdi>48 × 6</bdi>؟",["240","300","360","48"],1,"نقرّب 48 إلى 50، ثم 50 × 6 = 300."],
+[1,"ما ناتج <bdi>125 × 4</bdi>؟",["400","450","500","525"],2,"125 × 4 = 500."],
+[1,"ما ناتج <bdi>6 × 700</bdi>؟",["420","4,200","42,000","670"],1,"6 × 7 = 42، ثم نضيف صفرين: 4,200."],
+[1,"في قاعة 8 صفوف، في كل صف 12 كرسيًا. كم كرسيًا في القاعة؟",["20","84","96","108"],2,"نضرب عدد الصفوف في كراسي كل صف: 8 × 12 = 96 كرسيًا."],
+[2,"ما ناتج <bdi>247 × 6</bdi>؟",["1,282","1,482","1,442","2,482"],1,"247 × 6 = 1,482 مع إعادة التجميع."],
+[2,"ما ناتج <bdi>1,358 × 4</bdi>؟",["4,432","5,432","5,342","6,432"],1,"1,358 × 4 = 5,432."],
+[2,"ما تقدير ناتج <bdi>389 × 7</bdi>؟",["2,100","2,800","3,500","280"],1,"نقرّب 389 إلى 400، ثم 400 × 7 = 2,800."],
+[2,"ما ناتج <bdi>76 × 8</bdi>؟",["568","608","618","708"],1,"70 × 8 = 560 و6 × 8 = 48، والمجموع 608."],
+[2,"ما ناتج <bdi>3,045 × 3</bdi>؟",["9,135","9,035","9,125","905"],0,"3,045 × 3 = 9,135."],
+[2,"اشترت مدرسة 9 صناديق، في كل صندوق 144 قلمًا. كم قلمًا اشترت؟",["1,196","1,296","1,396","153"],1,"9 × 144 = 1,296 قلمًا."],
+[2,"ما العدد المفقود في: <bdi>□ × 7 = 4,900</bdi>؟",["70","700","7,000","490"],1,"4,900 ÷ 7 = 700، إذن □ = 700."],
+[3,"ما ناتج <bdi>4,728 × 6</bdi>؟",["24,368","28,368","28,268","29,368"],1,"4,728 × 6 = 28,368."],
+[3,"ما ناتج <bdi>809 × 9</bdi>؟",["7,281","7,181","7,291","8,281"],0,"800 × 9 = 7,200 و9 × 9 = 81، والمجموع 7,281."],
+[3,"ينتج مصنع <bdi>2,375</bdi> علبة في اليوم الواحد. كم علبة ينتج في 8 أيام؟",["16,000","18,000","19,000","21,000"],2,"2,375 × 8 = 19,000 علبة."],
+[3,"ما ناتج <bdi>6,504 × 7</bdi>؟",["42,528","45,528","45,428","46,528"],1,"6,504 × 7 = 45,528."],
+[3,"أيُّ عدد هو الأقرب إلى ناتج <bdi>597 × 8</bdi>؟",["4,000","4,800","5,600","480"],1,"نقرّب 597 إلى 600، ثم 600 × 8 = 4,800، وهو الأقرب إلى الناتج الفعلي 4,776."],
+[3,"مسرح فيه 9 أقسام، في كل قسم 486 مقعدًا. إذا حضر العرض <bdi>4,000</bdi> شخص، فكم مقعدًا بقي فارغًا؟",["374","4,374","486","326"],0,"عدد المقاعد كلها: 9 × 486 = 4,374، والفارغ منها: 4,374 − 4,000 = 374 مقعدًا."]
+],
+/* ===== الفصل السادس: الضرب في عدد من رقمين ===== */
+[
+[1,"ما ناتج <bdi>30 × 40</bdi>؟",["120","1,200","12,000","700"],1,"3 × 4 = 12، ثم نضيف صفرين (صفرًا من كل عدد): 1,200."],
+[1,"ما ناتج <bdi>25 × 10</bdi>؟",["35","250","2,500","205"],1,"الضرب في 10 يعني إضافة صفر إلى يمين العدد: 250."],
+[1,"ما ناتج <bdi>14 × 12</bdi>؟",["26","158","168","178"],2,"14 × 10 = 140 و14 × 2 = 28، والمجموع 168."],
+[1,"ما تقدير ناتج <bdi>29 × 41</bdi>؟",["800","1,200","1,600","120"],1,"نقرّب إلى أقرب عشرة: 30 × 40 = 1,200."],
+[1,"ما ناتج <bdi>60 × 15</bdi>؟",["75","900","9,000","850"],1,"6 × 15 = 90، ثم نضيف صفرًا: 900."],
+[1,"ما ناتج <bdi>21 × 30</bdi>؟",["51","630","6,300","620"],1,"21 × 3 = 63، ثم نضيف صفرًا: 630."],
+[1,"ما ناتج <bdi>18 × 11</bdi>؟",["29","188","198","208"],2,"18 × 10 = 180، ثم نضيف 18 فيكون الناتج 198."],
+[2,"ما ناتج <bdi>34 × 26</bdi>؟",["794","884","894","984"],1,"34 × 20 = 680 و34 × 6 = 204، والمجموع 884."],
+[2,"ما ناتج <bdi>47 × 58</bdi>؟",["2,626","2,726","2,736","3,726"],1,"47 × 50 = 2,350 و47 × 8 = 376، والمجموع 2,726."],
+[2,"ما ناتج <bdi>125 × 24</bdi>؟",["2,500","3,000","3,500","300"],1,"125 × 20 = 2,500 و125 × 4 = 500، والمجموع 3,000."],
+[2,"ما تقدير ناتج <bdi>68 × 73</bdi>؟",["4,200","4,900","5,600","490"],1,"نقرّب إلى أقرب عشرة: 70 × 70 = 4,900."],
+[2,"ما ناتج <bdi>86 × 45</bdi>؟",["3,770","3,870","3,880","4,870"],1,"86 × 40 = 3,440 و86 × 5 = 430، والمجموع 3,870."],
+[2,"قاعة فيها 28 صفًا، في كل صف 35 مقعدًا. كم مقعدًا في القاعة؟",["63","880","980","1,080"],2,"28 × 35 = 980 مقعدًا."],
+[2,"ما ناتج <bdi>309 × 32</bdi>؟",["9,288","9,888","9,898","10,888"],1,"309 × 30 = 9,270 و309 × 2 = 618، والمجموع 9,888."],
+[3,"ما ناتج <bdi>456 × 37</bdi>؟",["15,872","16,872","16,782","17,872"],1,"456 × 30 = 13,680 و456 × 7 = 3,192، والمجموع 16,872."],
+[3,"ما ناتج <bdi>728 × 64</bdi>؟",["43,592","46,592","46,492","47,592"],1,"728 × 60 = 43,680 و728 × 4 = 2,912، والمجموع 46,592."],
+[3,"اشترت مدرسة 48 جهازًا، سعر الجهاز الواحد 275 ريالًا. كم ريالًا دفعت المدرسة؟",["11,200","13,200","13,000","14,200"],1,"48 × 275 = 13,200 ريال."],
+[3,"ما ناتج <bdi>99 × 99</bdi>؟",["9,801","9,901","8,801","9,999"],0,"99 × 100 = 9,900، نطرح منها 99 فيكون الناتج 9,801."],
+[3,"حديقة مستطيلة الشكل طولها 145 مترًا وعرضها 36 مترًا. ما مساحتها؟",["181 مترًا مربعًا","4,220 مترًا مربعًا","5,220 مترًا مربعًا","5,320 مترًا مربعًا"],2,"مساحة المستطيل = الطول × العرض = 145 × 36 = 5,220 مترًا مربعًا."],
+[3,"إذا كان <bdi>24 × 15 = 360</bdi>، فما ناتج <bdi>48 × 30</bdi>؟",["720","1,080","1,440","360"],2,"تضاعف العددان معًا (24 صارت 48 و15 صارت 30)، فيتضاعف الناتج أربع مرات: 360 × 4 = 1,440."]
+]
+];
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const LETTERS = ["أ","ب","ج","د"];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtTime = s => String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+
+let soundOn = true, audioCtx = null;
+function beep(ok){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const notes = ok ? [660, 880] : [220, 165];
+    notes.forEach((f,i)=>{
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(.12, audioCtx.currentTime + i*.13);
+      g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + i*.13 + .22);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + i*.13); o.stop(audioCtx.currentTime + i*.13 + .24);
+    });
+  }catch(e){}
+}
+
+/* ---------- بناء بطاقات الفصول ---------- */
+function buildChapters(){
+  $("chaptersGrid").innerHTML = CHAPTERS.map((c,i)=>`
+    <article class="ch-card">
+      <div class="ch-top">
+        <div class="ch-num" style="background:${c.color}">${i+1}</div>
+        <div><h3>${c.n}</h3><div class="ch-sub">${c.title}</div></div>
+      </div>
+      <div class="chips">${c.topics.map(t=>`<span class="chip">${t}</span>`).join("")}</div>
+      <div class="ch-spacer"></div>
+      <button class="rules-btn" data-rules="${i}" aria-expanded="false"><span>أهم القواعد قبل التدريب</span><span aria-hidden="true">◂</span></button>
+      <div class="rules" id="rules-${i}"><ul>${c.rules.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+      <button class="btn" style="background:${c.color}" data-chapter="${i}">تدرّب على 20 سؤالًا</button>
+    </article>`).join("");
+  document.querySelectorAll("[data-rules]").forEach(b=>b.addEventListener("click",()=>{
+    const box = $("rules-"+b.dataset.rules), open = box.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    b.querySelector("span:last-child").textContent = open ? "▾" : "◂";
+  }));
+  document.querySelectorAll("[data-chapter]").forEach(b=>b.addEventListener("click",()=>startGame("chapter", +b.dataset.chapter)));
+}
+
+/* ---------- اختيار الأسئلة ---------- */
+function makeQ(chIdx, raw){
+  const opts = shuffle(raw[2].map((t,i)=>({t, ok:i===raw[3]})));
+  return { ch:chIdx, level:raw[0], q:raw[1], opts, ans:opts.findIndex(o=>o.ok),
+           expl:raw[4], visual:raw[5]||null, chosen:null, flagged:false, locked:false };
+}
+function pool(chIdx, level){ return shuffle(BANK[chIdx].filter(q=>q[0]===level)).map(r=>makeQ(chIdx,r)); }
+
+function pickSimulator(){
+  const order = shuffle([0,1,2,3,4,5]);
+  const quotas = [[2,2,2,2,1,1],[2,2,1,1,2,2],[1,1,2,2,2,2]]; /* كل فصل 5 أسئلة بالضبط */
+  const out = [];
+  for(let lv=1; lv<=3; lv++){
+    const levelQs = [];
+    order.forEach((ch,pos)=>{ levelQs.push(...pool(ch,lv).slice(0,quotas[lv-1][pos])); });
+    out.push(...shuffle(levelQs));
+  }
+  return out;
+}
+function pickSpeed(){
+  const out = [];
+  [[1,4],[2,3],[3,3]].forEach(([lv,count])=>{
+    const all = shuffle([0,1,2,3,4,5].flatMap(ch=>pool(ch,lv)));
+    const picked = [], usedCh = new Set();
+    for(const q of all){ if(picked.length>=count) break; if(!usedCh.has(q.ch)){ picked.push(q); usedCh.add(q.ch); } }
+    for(const q of all){ if(picked.length>=count) break; if(!picked.includes(q)) picked.push(q); }
+    out.push(...picked);
+  });
+  return out;
+}
+function pickChapter(chIdx){
+  return [1,2,3].flatMap(lv=>pool(chIdx,lv));
+}
+
+/* ---------- حالة الجولة ---------- */
+let S = null;
+const MODE_INFO = {
+  sim:    { title:"المحاكي الكامل", short:"المحاكي", minutes:40 },
+  speed:  { title:"تحدّي السرعة", short:"تحدّي السرعة", minutes:8 },
+  chapter:{ title:"التدريب الفصلي", short:"تدريب فصلي", minutes:0 }
+};
+
+function playerName(){ return $("nameInput").value.trim() || "بطل الرياضيات"; }
+
+function startGame(mode, chIdx){
+  const questions = mode==="sim" ? pickSimulator() : mode==="speed" ? pickSpeed() : pickChapter(chIdx);
+  S = { mode, chIdx: chIdx ?? null, questions, idx:0, name:playerName(),
+        secondsLeft: MODE_INFO[mode].minutes*60, elapsed:0, timerId:null, done:false };
+  $("gameTitle").textContent = mode==="chapter"
+    ? CHAPTERS[chIdx].n + ": " + CHAPTERS[chIdx].title
+    : MODE_INFO[mode].title;
+  const training = mode==="chapter";
+  $("scorePill").hidden = !training;
+  $("streakPill").hidden = !training;
+  $("flagBtn").style.display = training ? "none" : "";
+  $("submitBtn").textContent = training ? "إنهاء التدريب" : "تسليم الاختبار";
+  $("paletteLegend").innerHTML = training
+    ? `<span><i style="background:var(--good)"></i>إجابة صحيحة</span><span><i style="background:var(--bad)"></i>إجابة خاطئة</span><span><i style="background:#fff;border:2px solid var(--line)"></i>لم تُجب بعد</span>`
+    : `<span><i style="background:var(--teal)"></i>تمت الإجابة</span><span><i style="background:#fff;border:2px solid var(--line)"></i>لم تُجب بعد</span><span><i style="background:var(--yellow);border-radius:50%"></i>معلّم للمراجعة</span>`;
+  show("gameView");
+  buildPalette(); renderQ(); startTimer();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+function show(id){
+  ["homeView","gameView","resultView"].forEach(v=>$(v).classList.toggle("hidden", v!==id));
+}
+
+function startTimer(){
+  clearInterval(S.timerId);
+  updateTimer();
+  S.timerId = setInterval(()=>{
+    if(!S || S.done) return;
+    S.elapsed++;
+    if(S.mode!=="chapter"){
+      S.secondsLeft--;
+      if(S.secondsLeft<=0){ S.secondsLeft=0; updateTimer(); finish(true); return; }
+    }
+    updateTimer();
+  },1000);
+}
+function updateTimer(){
+  const el = $("timerPill");
+  if(S.mode==="chapter"){ el.textContent = fmtTime(S.elapsed); el.classList.remove("low"); }
+  else{
+    el.textContent = fmtTime(S.secondsLeft);
+    el.classList.toggle("low", S.secondsLeft<=60);
+  }
+}
+
+/* ---------- عرض السؤال ---------- */
+function visualHTML(v){
+  if(!v) return "";
+  if(v.t==="bar"){
+    const max = Math.max(...v.values);
+    return `<div class="bars">${v.labels.map((l,i)=>`
+      <div class="bar-col"><span class="bar-val">${v.values[i]}</span>
+      <div class="bar" style="height:${Math.max(14, Math.round(v.values[i]/max*130))}px"></div>
+      <span class="bar-lab">${l}</span></div>`).join("")}</div>`;
+  }
+  if(v.t==="dot"){
+    return `<div class="dots">${v.labels.map((l,i)=>`
+      <div class="dot-col"><div class="dot-stack">${"<i></i>".repeat(v.values[i])}</div>
+      <span class="bar-lab">${l}</span></div>`).join("")}</div>`;
+  }
+  /* line */
+  const W=340,H=170,pad=34, max=Math.max(...v.values), min=Math.min(...v.values);
+  const span=(max-min)||1, lo=min-span*.25, hi=max+span*.25;
+  const X=i=>W-pad - i*(W-2*pad)/(v.values.length-1); /* الزمن يتقدم من اليمين لليسار */
+  const Y=val=>H-38 - (val-lo)/(hi-lo)*(H-70);
+  const pts=v.values.map((val,i)=>X(i)+","+Y(val)).join(" ");
+  return `<svg class="line-svg" viewBox="0 0 ${W} ${H}" dir="ltr" role="img" aria-label="تمثيل بالخطوط">
+    <line x1="${pad-8}" y1="${H-38}" x2="${W-pad+8}" y2="${H-38}" stroke="#b9d6dc" stroke-width="2"/>
+    <polyline points="${pts}" fill="none" stroke="#0b6e6e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${v.values.map((val,i)=>`<circle cx="${X(i)}" cy="${Y(val)}" r="5" fill="#ff6b4a"/>
+      <text x="${X(i)}" y="${Y(val)-12}" text-anchor="middle" font-size="14" font-weight="800" fill="#084f57">${val}</text>
+      <text x="${X(i)}" y="${H-14}" text-anchor="middle" font-size="13" font-weight="700" fill="#5b7280">${v.labels[i]}</text>`).join("")}
+  </svg>`;
+}
+
+function renderQ(){
+  const q = S.questions[S.idx], training = S.mode==="chapter";
+  $("qCount").textContent = `السؤال ${S.idx+1} من ${S.questions.length}`;
+  const lt = $("qLevel"); lt.textContent = "المستوى " + ["","١","٢","٣"][q.level] + ": " + LEVELS[q.level];
+  lt.className = "ltag l" + q.level;
+  $("qChapter").textContent = CHAPTERS[q.ch].n + " — " + CHAPTERS[q.ch].title;
+  $("qText").innerHTML = q.q;
+  const vis = $("qVisual");
+  vis.innerHTML = visualHTML(q.visual);
+  vis.classList.toggle("hidden", !q.visual);
+  const fb = $("qFeedback");
+  if(training && q.locked){
+    const ok = q.chosen === q.ans;
+    fb.className = "feedback show " + (ok ? "ok" : "no");
+    fb.innerHTML = `<b>${ok ? "إجابة صحيحة، أحسنت!" : "إجابة غير صحيحة"}</b>${q.expl}`;
+  } else { fb.className = "feedback"; fb.innerHTML = ""; }
+
+  $("qOptions").innerHTML = q.opts.map((o,i)=>{
+    let cls = "opt";
+    if(training && q.locked){
+      if(i===q.ans) cls += " correct";
+      else if(i===q.chosen) cls += " wrong";
+    } else if(i===q.chosen) cls += " sel";
+    return `<button class="${cls}" data-opt="${i}" ${training && q.locked ? "disabled" : ""}
+      aria-pressed="${i===q.chosen}"><span class="letter">${LETTERS[i]}</span><span>${o.t}</span></button>`;
+  }).join("");
+  document.querySelectorAll("[data-opt]").forEach(b=>b.addEventListener("click",()=>choose(+b.dataset.opt)));
+
+  const flag = $("flagBtn");
+  flag.classList.toggle("on", q.flagged);
+  flag.setAttribute("aria-pressed", q.flagged);
+  flag.textContent = q.flagged ? "معلّم للمراجعة ✓" : "علّم للمراجعة";
+
+  $("prevBtn").disabled = S.idx===0;
+  const last = S.idx === S.questions.length-1;
+  $("nextBtn").textContent = last ? (training ? "عرض النتيجة والشهادة" : "آخر سؤال") : "التالي";
+  $("nextBtn").disabled = !training && last;
+  updateProgress(); updatePalette(); updateScore();
+}
+
+function choose(i){
+  const q = S.questions[S.idx], training = S.mode==="chapter";
+  if(training && q.locked) return;
+  q.chosen = i;
+  if(training){
+    q.locked = true;
+    beep(i === q.ans);
+  }
+  renderQ();
+}
+
+function answeredCount(){ return S.questions.filter(q=>q.chosen!==null).length; }
+function updateProgress(){
+  $("progressFill").style.width = (answeredCount()/S.questions.length*100) + "%";
+}
+function updateScore(){
+  if(S.mode!=="chapter") return;
+  let score=0, streak=0;
+  for(const q of S.questions){
+    if(q.locked && q.chosen===q.ans){ score++; streak++; }
+    else if(q.locked) streak=0;
+  }
+  $("scoreVal").textContent = score;
+  $("streakVal").textContent = streak;
+}
+
+function buildPalette(){
+  $("paletteGrid").innerHTML = S.questions.map((q,i)=>
+    `<button class="pal" data-pal="${i}" aria-label="الانتقال إلى السؤال ${i+1}">${i+1}</button>`).join("");
+  document.querySelectorAll("[data-pal]").forEach(b=>b.addEventListener("click",()=>{
+    S.idx = +b.dataset.pal; renderQ();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }));
+}
+function updatePalette(){
+  document.querySelectorAll("[data-pal]").forEach((b,i)=>{
+    const q = S.questions[i];
+    b.className = "pal" + (i===S.idx ? " cur" : "")
+      + (S.mode==="chapter"
+          ? (q.locked ? (q.chosen===q.ans ? " right" : " wrongp") : "")
+          : (q.chosen!==null ? " answered" : ""));
+    b.innerHTML = (i+1) + (q.flagged && S.mode!=="chapter" ? `<span class="flagdot"></span>` : "");
+  });
+}
+
+/* ---------- التنقل والتسليم ---------- */
+$("prevBtn").addEventListener("click",()=>{ if(S.idx>0){ S.idx--; renderQ(); } });
+$("nextBtn").addEventListener("click",()=>{
+  const training = S.mode==="chapter";
+  if(S.idx < S.questions.length-1){ S.idx++; renderQ(); return; }
+  if(training){
+    const firstOpen = S.questions.findIndex(q=>!q.locked);
+    if(firstOpen >= 0){ S.idx = firstOpen; renderQ(); window.scrollTo({top:0,behavior:"smooth"}); }
+    else finish(false);
+  }
+});
+$("flagBtn").addEventListener("click",()=>{
+  const q = S.questions[S.idx]; q.flagged = !q.flagged; renderQ();
+});
+$("submitBtn").addEventListener("click",()=>{
+  const unanswered = S.questions.length - answeredCount();
+  const flagged = S.questions.filter(q=>q.flagged).length;
+  $("submitTitle").textContent = S.mode==="chapter" ? "إنهاء التدريب؟" : "تسليم الاختبار؟";
+  $("submitMsg").textContent = unanswered===0
+    ? (flagged ? `أجبت عن كل الأسئلة، ولديك ${flagged} سؤال معلّم للمراجعة. هل تريد التسليم الآن؟`
+               : "أجبت عن كل الأسئلة. هل تريد التسليم وعرض النتيجة والشهادة؟")
+    : `لديك ${unanswered} سؤال لم تُجب عنه بعد${flagged ? ` و${flagged} سؤال معلّم للمراجعة` : ""}. الأسئلة غير المجابة تُحسب خاطئة. هل تريد التسليم رغم ذلك؟`;
+  $("submitModal").classList.add("open");
+});
+$("cancelSubmit").addEventListener("click",()=>$("submitModal").classList.remove("open"));
+$("confirmSubmit").addEventListener("click",()=>{ $("submitModal").classList.remove("open"); finish(false); });
+$("exitBtn").addEventListener("click",()=>$("exitModal").classList.add("open"));
+$("cancelExit").addEventListener("click",()=>$("exitModal").classList.remove("open"));
+$("confirmExit").addEventListener("click",()=>{
+  $("exitModal").classList.remove("open");
+  clearInterval(S.timerId); S.done = true;
+  show("homeView"); window.scrollTo({top:0,behavior:"instant"});
+});
+$("soundBtn").addEventListener("click",()=>{
+  soundOn = !soundOn;
+  $("soundBtn").textContent = soundOn ? "الصوت: يعمل" : "الصوت: صامت";
+  $("soundBtn").setAttribute("aria-pressed", soundOn);
+});
+document.querySelectorAll(".modal-bg").forEach(m=>m.addEventListener("click",e=>{
+  if(e.target===m) m.classList.remove("open");
+}));
+
+/* ---------- النتيجة والشهادة ---------- */
+function certHTML(name, modeTitle, pct, correct, total, sample){
+  const date = new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",
+    {day:"numeric", month:"long", year:"numeric"});
+  return `<div class="cert"><div class="cert-inner">
+    ${sample ? `<span class="sample-tag">معاينة</span>` : ""}
+    <div class="seal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg></div>
+    <h3>شهادة تفوّق في الرياضيات</h3>
+    <div class="cert-sub">رياضيات الصف الرابع الابتدائي — الفصل الدراسي الأول</div>
+    <p>تُمنح هذه الشهادة إلى البطل/البطلة</p>
+    <div class="cert-name">${esc(name)}</div>
+    <p>لإتمامه <b>${esc(modeTitle)}</b> بنجاح، محققًا نتيجة <b>${pct}%</b> (${correct} إجابة صحيحة من ${total}). واصل التألق يا بطل الأرقام!</p>
+    <div class="cert-meta"><span>التاريخ: ${date}</span><span>النتيجة: ${pct}%</span></div>
+  </div></div>`;
+}
+
+function breakdown(rows){
+  return rows.map(r=>{
+    const pct = r.total ? Math.round(r.correct/r.total*100) : 0;
+    return `<div class="brow"><span>${r.label}</span>
+      <div class="btrack"><div class="bfill" style="width:${pct}%;background:${r.color}"></div></div>
+      <span class="bnum">${r.correct}/${r.total}</span></div>`;
+  }).join("");
+}
+
+let lastResult = null;
+function finish(timeUp){
+  if(!S || S.done) return;
+  S.done = true;
+  clearInterval(S.timerId);
+  const qs = S.questions, total = qs.length;
+  const correct = qs.filter(q=>q.chosen===q.ans).length;
+  const pct = Math.round(correct/total*100);
+  const modeTitle = S.mode==="chapter"
+    ? "تدريب " + CHAPTERS[S.chIdx].n + " — " + CHAPTERS[S.chIdx].title
+    : MODE_INFO[S.mode].title;
+  lastResult = { name:S.name, mode:S.mode, chIdx:S.chIdx, modeTitle, pct, correct, total };
+
+  $("resPct").textContent = pct + "%";
+  $("resOf").textContent = correct + " من " + total;
+  $("scoreRing").style.background =
+    `conic-gradient(${pct>=50 ? "var(--teal)" : "var(--coral)"} ${pct*3.6}deg, #e3eef0 0deg)`;
+  const stars = pct>=90 ? 3 : pct>=70 ? 2 : pct>=50 ? 1 : 0;
+  $("resStars").innerHTML = "★".repeat(stars) + `<span class="off">${"★".repeat(3-stars)}</span>`;
+  $("resTitle").textContent =
+    timeUp ? "انتهى الوقت!" :
+    pct>=90 ? "مذهل يا بطل الرياضيات!" :
+    pct>=70 ? "أحسنت، أداء رائع!" :
+    pct>=50 ? "جيد، واصل التدريب!" : "لا بأس، كل بطل يبدأ بخطوة!";
+  $("resMsg").textContent =
+    pct>=90 ? "إتقان ممتاز لفصول المنهج. جرّب تحدّي السرعة لترفع مستواك أكثر." :
+    pct>=70 ? "أنت قريب جدًا من القمة. راجع أخطاءك بالأسفل وستصل إلى العلامة الكاملة." :
+    pct>=50 ? "أساسك جيد. انظر إلى تحليل الفصول وتدرّب على الفصل الأضعف عندك." :
+              "راجع «أهم القواعد» في كل فصل ثم تدرّب فصلًا فصلًا، وستتحسن بسرعة.";
+  $("resCorrect").textContent = correct;
+  $("resWrong").textContent = total - correct;
+  $("resTime").textContent = fmtTime(S.elapsed);
+  $("resMode").textContent = MODE_INFO[S.mode].short;
+
+  const chRows = CHAPTERS.map((c,i)=>{
+    const inCh = qs.filter(q=>q.ch===i);
+    return inCh.length ? { label:c.n, color:c.color, total:inCh.length,
+      correct:inCh.filter(q=>q.chosen===q.ans).length } : null;
+  }).filter(Boolean);
+  $("breakChapters").innerHTML = breakdown(chRows);
+  const lvColors = ["", "#159947", "#e0a100", "#e8502f"];
+  $("breakLevels").innerHTML = breakdown([1,2,3].map(lv=>{
+    const inLv = qs.filter(q=>q.level===lv);
+    return { label:"المستوى " + ["","١","٢","٣"][lv] + " — " + LEVELS[lv], color:lvColors[lv],
+             total:inLv.length, correct:inLv.filter(q=>q.chosen===q.ans).length };
+  }).filter(r=>r.total));
+
+  $("certSlot").innerHTML = certHTML(S.name, modeTitle, pct, correct, total, false);
+  renderReview("all");
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("on", b.dataset.filter==="all"));
+  show("resultView");
+  window.scrollTo({top:0,behavior:"instant"});
+  if(pct>=70) confetti();
+}
+
+function renderReview(filter){
+  const items = S.questions.map((q,i)=>({q,i}))
+    .filter(({q})=>filter==="all" || q.chosen!==q.ans);
+  $("reviewList").innerHTML = items.length ? items.map(({q,i})=>{
+    const ok = q.chosen===q.ans;
+    return `<article class="rev-item">
+      <div class="q-meta"><span class="q-count">السؤال ${i+1}</span>
+        <span class="ltag l${q.level}">${LEVELS[q.level]}</span>
+        <span class="chtag">${CHAPTERS[q.ch].n} — ${CHAPTERS[q.ch].title}</span></div>
+      <p class="q-text">${q.q}</p>
+      ${q.visual ? `<div class="visual">${visualHTML(q.visual)}</div>` : ""}
+      <p class="rev-ans">${q.chosen===null
+        ? `<span class="no-t">لم تُجب عن هذا السؤال.</span>`
+        : ok ? `<span class="ok-t">إجابتك صحيحة:</span> ${q.opts[q.chosen].t}`
+             : `<span class="no-t">إجابتك:</span> ${q.opts[q.chosen].t}`}</p>
+      ${ok ? "" : `<p class="rev-ans"><span class="ok-t">الإجابة الصحيحة:</span> ${q.opts[q.ans].t}</p>`}
+      <p class="rev-expl"><b>التعليل:</b> ${q.expl}</p>
+    </article>`;
+  }).join("")
+  : `<div class="rev-item" style="text-align:center;font-weight:800">لا توجد أخطاء — علامة كاملة، ما شاء الله!</div>`;
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("on", x===b));
+  renderReview(b.dataset.filter);
+}));
+
+function confetti(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#0b6e6e","#f5b301","#ff6b4a","#6d4bd8","#159947","#e84e7e"];
+  for(let i=0;i<70;i++){
+    const d = document.createElement("div");
+    d.className = "confetti";
+    d.style.left = Math.random()*100 + "vw";
+    d.style.background = colors[i % colors.length];
+    d.style.animationDuration = (2.2 + Math.random()*1.8) + "s";
+    d.style.animationDelay = (Math.random()*.7) + "s";
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(), 5200);
+  }
+}
+
+/* ---------- تنزيل الشهادة ---------- */
+$("downloadCert").addEventListener("click",()=>{
+  if(!lastResult) return;
+  const r = lastResult, c = document.createElement("canvas");
+  c.width = 1400; c.height = 990;
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff8e1"; x.fillRect(0,0,1400,990);
+  x.strokeStyle = "#f5b301"; x.lineWidth = 10; x.strokeRect(28,28,1344,934);
+  x.strokeStyle = "#d9a400"; x.lineWidth = 3; x.setLineDash([12,9]); x.strokeRect(58,58,1284,874);
+  x.setLineDash([]); x.textAlign = "center"; x.direction = "rtl";
+  const grad = x.createRadialGradient(660,180,20,700,215,85);
+  grad.addColorStop(0,"#ffd54d"); grad.addColorStop(1,"#c98f00");
+  x.fillStyle = grad; x.beginPath(); x.arc(700,215,78,0,Math.PI*2); x.fill();
+  x.fillStyle = "#fff"; x.font = "90px Rubik, sans-serif"; x.fillText("★",700,248);
+  x.fillStyle = "#7a5600"; x.font = "900 64px Rubik, sans-serif";
+  x.fillText("شهادة تفوّق في الرياضيات",700,385);
+  x.fillStyle = "#8a6d2f"; x.font = "700 34px Rubik, sans-serif";
+  x.fillText("رياضيات الصف الرابع الابتدائي — الفصل الدراسي الأول",700,442);
+  x.fillStyle = "#5c4a1e"; x.font = "400 34px Rubik, sans-serif";
+  x.fillText("تُمنح هذه الشهادة إلى البطل/البطلة",700,512);
+  x.fillStyle = "#084f57"; x.font = "900 72px Rubik, sans-serif";
+  x.fillText(r.name,700,600);
+  x.fillStyle = "#5c4a1e"; x.font = "400 36px Rubik, sans-serif";
+  x.fillText("لإتمامه " + r.modeTitle + " بنجاح",700,672);
+  x.fillText("محققًا نتيجة " + r.pct + "% (" + r.correct + " إجابة صحيحة من " + r.total + ")",700,730);
+  const date = new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",
+    {day:"numeric", month:"long", year:"numeric"});
+  x.fillStyle = "#7a5600"; x.font = "800 32px Rubik, sans-serif";
+  x.fillText("التاريخ: " + date,700,822);
+  const a = document.createElement("a");
+  a.download = "شهادة-رياضيات-رابع.png";
+  a.href = c.toDataURL("image/png");
+  a.click();
+});
+
+/* ---------- أزرار الرئيسية ---------- */
+$("heroStart").addEventListener("click",()=>startGame("sim"));
+document.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>startGame(b.dataset.start)));
+const goCh = ()=>$("chaptersSection").scrollIntoView({behavior:"smooth"});
+$("goChapters").addEventListener("click",goCh);
+$("goChapters2").addEventListener("click",goCh);
+$("certPreviewBtn").addEventListener("click",()=>{
+  $("certPreviewSlot").innerHTML =
+    certHTML(playerName(), "المحاكي الكامل", 92, 28, 30, true);
+  $("certModal").classList.add("open");
+});
+$("closeCert").addEventListener("click",()=>$("certModal").classList.remove("open"));
+$("homeBtn").addEventListener("click",()=>{ show("homeView"); window.scrollTo({top:0,behavior:"instant"}); });
+$("retryBtn").addEventListener("click",()=>{
+  if(lastResult) startGame(lastResult.mode, lastResult.chIdx);
+});
+$("nameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") startGame("sim"); });
+
+buildChapters();
+</script>
+</body>
+</html>
